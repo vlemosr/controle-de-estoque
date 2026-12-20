@@ -1,0 +1,2126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro e Estoque de Cachaças</title>
+  <style>
+    :root {
+      --bg: #f7f3ed;
+      --surface: #ffffff;
+      --surface-soft: #fbf8f4;
+      --border: #e5dacd;
+      --border-strong: #d3c2ae;
+      --text: #2a1d15;
+      --text-muted: #6e5a4b;
+      --accent: #9a4a16;
+      --accent-hover: #7f3b0f;
+      --accent-soft: #f5e6d8;
+      --success: #2a6f47;
+      --success-soft: #e6f4ec;
+      --danger: #b42318;
+      --danger-soft: #fdecea;
+      --warning: #a15c07;
+      --warning-soft: #fef3dc;
+      --shadow-sm: 0 1px 2px rgba(42, 29, 21, 0.05);
+      --shadow-md: 0 8px 24px rgba(42, 29, 21, 0.07);
+      --radius: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #b55a1c, #73320a);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      box-shadow: 0 4px 12px rgba(154, 74, 22, 0.28);
+      flex-shrink: 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .subtitle {
+      margin: 2px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Buttons */
+    button, .btn {
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease, box-shadow 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    button:active, .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(154, 74, 22, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-soft);
+      border-color: var(--accent);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 10px;
+    }
+
+    .btn-ghost:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-danger:hover {
+      background: #911b12;
+    }
+
+    .btn-icon-danger:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Add Form */
+    .add-card {
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .add-card-title {
+      margin: 0 0 14px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-grid-top {
+      display: grid;
+      grid-template-columns: 1.9fr 125px 120px 100px;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .form-madeiras {
+      margin-top: 12px;
+    }
+
+    .madeira-checklist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .madeira-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .madeira-chip:hover {
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .madeira-chip input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .madeira-chip:has(input:checked) {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-hover);
+      box-shadow: 0 0 0 1px rgba(154, 74, 22, 0.18);
+    }
+
+    .form-grid-bottom {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: end;
+      margin-top: 12px;
+    }
+
+    .form-extra-madeira {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      border: 1px dashed var(--border-strong);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="search"],
+    select {
+      font: inherit;
+      font-size: 0.95rem;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      width: 100%;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(154, 74, 22, 0.14);
+    }
+
+    .input-suffix-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-suffix-wrap input {
+      padding-right: 36px;
+    }
+
+    .input-suffix {
+      position: absolute;
+      right: 11px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-value.accent { color: var(--accent); }
+    .stat-value.warning { color: var(--warning); }
+
+    /* Toolbar */
+    .list-card {
+      overflow: hidden;
+    }
+
+    .toolbar {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-soft);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-wrap {
+      flex: 1 1 220px;
+      position: relative;
+    }
+
+    .search-wrap input {
+      padding-left: 36px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      font-size: 0.95rem;
+    }
+
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .filter-group {
+      display: inline-flex;
+      background: #efe7dc;
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      gap: 2px;
+    }
+
+    .filter-btn {
+      padding: 6px 11px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .filter-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toolbar-select {
+      width: auto;
+      padding: 7px 10px;
+      font-size: 0.84rem;
+    }
+
+    /* List */
+    .item-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s ease;
+    }
+
+    .item-row:last-child {
+      border-bottom: none;
+    }
+
+    .item-row:hover {
+      background: #fcfaf7;
+    }
+
+    .item-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .item-name-line {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .item-name {
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-zero {
+      background: var(--warning-soft);
+      color: var(--warning);
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-ml {
+      background: #f1ebe3;
+      color: #5b493b;
+      border: 1px solid #e2d6c7;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge-umburana {
+      background: #f8ebd2;
+      color: #875007;
+    }
+
+    .badge-carvalho {
+      background: #f3e2d3;
+      color: #7c3a10;
+    }
+
+    .badge-jequitiba {
+      background: #f6e3e1;
+      color: #8b332d;
+    }
+
+    .badge-balsamo {
+      background: #e3efe5;
+      color: #265f34;
+    }
+
+    .badge-prata {
+      background: #e9edf2;
+      color: #425264;
+    }
+
+    .badge-putumuju {
+      background: #fae8d9;
+      color: #9a4712;
+    }
+
+    .badge-pau-brasil {
+      background: #f9e1e4;
+      color: #8f2431;
+    }
+
+    .badge-ipe {
+      background: #f5efd3;
+      color: #6d580a;
+    }
+
+    .badge-jatoba {
+      background: #f4e3dd;
+      color: #7c3120;
+    }
+
+    .badge-kit {
+      background: #e1f0f5;
+      color: #1c5c73;
+    }
+
+    .badge-licor {
+      background: #f5e2ee;
+      color: #7d295c;
+    }
+
+    .badge-outros {
+      background: #eee9f4;
+      color: #57446b;
+    }
+
+    .item-note {
+      margin: 4px 0 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      word-break: break-word;
+    }
+
+    .item-meta {
+      margin-top: 3px;
+      font-size: 0.75rem;
+      color: #937f6f;
+    }
+
+    .item-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Quantity Stepper */
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .step-btn {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .step-btn:hover:not(:disabled) {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .step-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .qty-input {
+      width: 58px;
+      height: 38px;
+      border: none;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-radius: 0;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0 4px;
+      background: #fff;
+      font-variant-numeric: tabular-nums;
+      -moz-appearance: textfield;
+    }
+
+    .qty-input::-webkit-outer-spin-button,
+    .qty-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .qty-input:focus {
+      box-shadow: inset 0 0 0 2px var(--accent);
+      border-color: var(--border);
+    }
+
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .empty-state {
+      padding: 46px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .empty-state-icon {
+      font-size: 2.2rem;
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      margin: 4px 0;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 20, 14, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 460px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(24, 15, 9, 0.25);
+    }
+
+    .modal h2 {
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+    }
+
+    .modal-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .modal-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .modal-row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.9fr;
+      gap: 10px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Modal Pesquisar Preço */
+    .price-modal {
+      max-width: 520px;
+    }
+
+    .price-item-summary {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      margin-bottom: 14px;
+    }
+
+    .price-item-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .price-item-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .price-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 4px 0 10px;
+    }
+
+    .price-toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .price-toggle-chip input {
+      margin: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .price-toggle-chip:has(input:checked) {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-hover);
+    }
+
+    .price-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+
+    .price-links .btn-shop-main {
+      grid-column: 1 / -1;
+    }
+
+    .price-calc {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      margin-bottom: 16px;
+    }
+
+    .price-calc-result {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--success-soft);
+      color: #1c4d31;
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .price-calc-result strong {
+      font-size: 1.02rem;
+    }
+
+    @media (max-width: 520px) {
+      .price-links {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 200;
+    }
+
+    .toast {
+      background: var(--text);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      animation: slideIn 0.2s ease;
+      max-width: 340px;
+    }
+
+    .toast.success { background: var(--success); }
+    .toast.error { background: var(--danger); }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 720px) {
+      .form-grid-top {
+        grid-template-columns: 1fr 1fr;
+      }
+      .form-grid-top .field-nome {
+        grid-column: 1 / -1;
+      }
+      .form-grid-bottom {
+        grid-template-columns: 1fr;
+      }
+      .stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .stat-card {
+        padding: 12px;
+      }
+      .stat-value {
+        font-size: 1.3rem;
+      }
+      .item-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+      .item-controls {
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🥃</div>
+        <div>
+          <h1>Estoque de Cachaças</h1>
+          <p class="subtitle">Cadastro por madeira, volume e controle de quantidades em SQLite</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-secondary" href="/api/export" download>Exportar CSV</a>
+      </div>
+    </header>
+
+    <!-- Formulário de cadastro -->
+    <section class="card add-card" aria-label="Cadastrar nova cachaça">
+      <h2 class="add-card-title">Nova cachaça</h2>
+      <form id="add-form" autocomplete="off">
+        <div class="form-grid-top">
+          <div class="field field-nome">
+            <label for="nome-input">Nome da cachaça *</label>
+            <input
+              id="nome-input"
+              type="text"
+              placeholder="Ex.: Havana, Vale Verde, Seleta, Germana..."
+              maxlength="120"
+              required
+              autofocus
+            />
+          </div>
+
+          <div class="field">
+            <label for="ml-input">Volume (ml)</label>
+            <div class="input-suffix-wrap">
+              <input
+                id="ml-input"
+                type="number"
+                min="1"
+                max="100000"
+                step="1"
+                list="ml-sugestoes"
+                placeholder="700"
+              />
+              <span class="input-suffix">ml</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="teor-input">Teor alc. (%)</label>
+            <div class="input-suffix-wrap">
+              <input
+                id="teor-input"
+                type="number"
+                min="0.1"
+                max="100"
+                step="0.1"
+                list="teor-sugestoes"
+                placeholder="42"
+              />
+              <span class="input-suffix">%</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="qtd-input">Qtd. inicial</label>
+            <input id="qtd-input" type="number" min="0" step="1" value="1" required />
+          </div>
+        </div>
+
+        <div class="field form-madeiras">
+          <label>Madeira / Tipo * (marque uma ou mais opções)</label>
+          <div id="madeira-checklist" class="madeira-checklist" role="group" aria-label="Madeiras da cachaça">
+            <label class="madeira-chip"><input type="checkbox" value="Umburana" /><span>Umburana</span></label>
+            <label class="madeira-chip"><input type="checkbox" value="Carvalho" /><span>Carvalho</span></label>
+            <label class="madeira-chip"><input type="checkbox" value="Jequitibá" /><span>Jequitibá</span></label>
+            <label class="madeira-chip"><input type="checkbox" value="Bálsamo" /><span>Bálsamo</span></label>
+            <label class="madeira-chip"><input type="checkbox" value="Prata" /><span>Prata</span></label>
+            <label class="madeira-chip"><input type="checkbox" value="Putumuju" /><span>Putumuju</span></label>
+            <label class="madeira-chip"><input type="checkbox" value="Pau-Brasil" /><span>Pau-Brasil</span></label>
+            <label class="madeira-chip"><input type="checkbox" value="Ipê" /><span>Ipê</span></label>
+            <label class="madeira-chip"><input type="checkbox" value="Jatobá" /><span>Jatobá</span></label>
+            <label class="madeira-chip"><input type="checkbox" value="Kit" /><span>Kit</span></label>
+            <label class="madeira-chip"><input type="checkbox" value="Licor" /><span>Licor</span></label>
+            <label class="madeira-chip"><input type="checkbox" value="Outros" /><span>Outros</span></label>
+          </div>
+        </div>
+
+        <div id="madeira-outra-wrap" class="form-extra-madeira hidden">
+          <div class="field">
+            <label for="madeira-outra-input">Qual outra madeira / tipo? * (se houver mais de uma, separe por vírgula)</label>
+            <input
+              id="madeira-outra-input"
+              type="text"
+              maxlength="120"
+              list="madeira-outras-sugestoes"
+              placeholder="Ex.: Amendoim, Castanheira, Freijó, Ipê, Grápia..."
+            />
+          </div>
+        </div>
+
+        <div class="form-grid-bottom">
+          <div class="field">
+            <label for="obs-input">Observação (opcional — cidade, safra, notas...)</label>
+            <input
+              id="obs-input"
+              type="text"
+              placeholder="Ex.: Salinas/MG • Safra 2021"
+              maxlength="250"
+            />
+          </div>
+          <button type="submit" class="btn-primary" id="submit-btn">+ Cadastrar</button>
+        </div>
+
+        <datalist id="ml-sugestoes">
+          <option value="50"></option>
+          <option value="200"></option>
+          <option value="300"></option>
+          <option value="500"></option>
+          <option value="600"></option>
+          <option value="670"></option>
+          <option value="700"></option>
+          <option value="750"></option>
+          <option value="1000"></option>
+        </datalist>
+
+        <datalist id="teor-sugestoes">
+          <option value="38"></option>
+          <option value="39"></option>
+          <option value="40"></option>
+          <option value="41"></option>
+          <option value="42"></option>
+          <option value="43"></option>
+          <option value="44"></option>
+          <option value="45"></option>
+          <option value="46"></option>
+          <option value="47"></option>
+          <option value="48"></option>
+        </datalist>
+
+        <datalist id="madeira-outras-sugestoes">
+          <option value="Amendoim"></option>
+          <option value="Castanheira"></option>
+          <option value="Freijó"></option>
+          <option value="Grápia"></option>
+          <option value="Jaqueira"></option>
+          <option value="Cabreúva"></option>
+          <option value="Ariribá"></option>
+          <option value="Sassafrás"></option>
+          <option value="Blend"></option>
+        </datalist>
+      </form>
+    </section>
+
+    <!-- Resumo -->
+    <section class="stats" aria-label="Resumo do estoque">
+      <div class="card stat-card">
+        <span class="stat-label">Rótulos</span>
+        <span class="stat-value" id="stat-rotulos">0</span>
+      </div>
+      <div class="card stat-card">
+        <span class="stat-label">Garrafas</span>
+        <span class="stat-value accent" id="stat-garrafas">0</span>
+      </div>
+      <div class="card stat-card">
+        <span class="stat-label">Zeradas</span>
+        <span class="stat-value warning" id="stat-zeradas">0</span>
+      </div>
+    </section>
+
+    <!-- Lista -->
+    <section class="card list-card" aria-label="Lista de cachaças">
+      <div class="toolbar">
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Buscar por nome, madeira ou ml..."
+            aria-label="Buscar cachaça"
+          />
+        </div>
+        <div class="toolbar-right">
+          <select id="madeira-filter" class="toolbar-select" aria-label="Filtrar por madeira ou tipo">
+            <option value="">Todas as madeiras</option>
+            <option value="Umburana">Umburana</option>
+            <option value="Carvalho">Carvalho</option>
+            <option value="Jequitibá">Jequitibá</option>
+            <option value="Bálsamo">Bálsamo</option>
+            <option value="Prata">Prata</option>
+            <option value="Outros">Outros</option>
+          </select>
+
+          <div class="filter-group" role="tablist" aria-label="Filtrar por estoque">
+            <button type="button" class="filter-btn active" data-filter="todas">Todas</button>
+            <button type="button" class="filter-btn" data-filter="estoque">Em estoque</button>
+            <button type="button" class="filter-btn" data-filter="zeradas">Zeradas</button>
+          </div>
+
+          <select id="sort-select" class="toolbar-select" aria-label="Ordenar lista">
+            <option value="nome">Nome (A–Z)</option>
+            <option value="qtd_desc">Maior quantidade</option>
+            <option value="qtd_asc">Menor quantidade</option>
+            <option value="recente">Atualizadas recentemente</option>
+          </select>
+        </div>
+      </div>
+
+      <ul class="item-list" id="item-list"></ul>
+    </section>
+  </div>
+
+  <!-- Modal Editar -->
+  <div class="modal-backdrop" id="edit-modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+    <div class="modal">
+      <h2 id="edit-modal-title">Editar cachaça</h2>
+      <form id="edit-form">
+        <input type="hidden" id="edit-id" />
+        <div class="modal-fields">
+          <div class="field">
+            <label for="edit-nome">Nome *</label>
+            <input id="edit-nome" type="text" maxlength="120" required />
+          </div>
+          <div class="field">
+            <label>Madeira / Tipo (marque uma ou mais opções)</label>
+            <div id="edit-madeira-checklist" class="madeira-checklist" role="group" aria-label="Madeiras da cachaça">
+              <label class="madeira-chip"><input type="checkbox" value="Umburana" /><span>Umburana</span></label>
+              <label class="madeira-chip"><input type="checkbox" value="Carvalho" /><span>Carvalho</span></label>
+              <label class="madeira-chip"><input type="checkbox" value="Jequitibá" /><span>Jequitibá</span></label>
+              <label class="madeira-chip"><input type="checkbox" value="Bálsamo" /><span>Bálsamo</span></label>
+              <label class="madeira-chip"><input type="checkbox" value="Prata" /><span>Prata</span></label>
+              <label class="madeira-chip"><input type="checkbox" value="Putumuju" /><span>Putumuju</span></label>
+              <label class="madeira-chip"><input type="checkbox" value="Pau-Brasil" /><span>Pau-Brasil</span></label>
+              <label class="madeira-chip"><input type="checkbox" value="Ipê" /><span>Ipê</span></label>
+              <label class="madeira-chip"><input type="checkbox" value="Jatobá" /><span>Jatobá</span></label>
+              <label class="madeira-chip"><input type="checkbox" value="Kit" /><span>Kit</span></label>
+              <label class="madeira-chip"><input type="checkbox" value="Licor" /><span>Licor</span></label>
+              <label class="madeira-chip"><input type="checkbox" value="Outros" /><span>Outros</span></label>
+            </div>
+          </div>
+          <div id="edit-madeira-outra-wrap" class="field hidden">
+            <label for="edit-madeira-outra">Qual outra madeira / tipo? * (separe por vírgula se houver mais de uma)</label>
+            <input
+              id="edit-madeira-outra"
+              type="text"
+              maxlength="120"
+              list="madeira-outras-sugestoes"
+              placeholder="Ex.: Amendoim, Castanheira, Freijó, Ipê..."
+            />
+          </div>
+          <div class="modal-row-3">
+            <div class="field">
+              <label for="edit-ml">Volume (ml)</label>
+              <div class="input-suffix-wrap">
+                <input
+                  id="edit-ml"
+                  type="number"
+                  min="1"
+                  max="100000"
+                  step="1"
+                  list="ml-sugestoes"
+                  placeholder="700"
+                />
+                <span class="input-suffix">ml</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="edit-teor">Teor alc. (%)</label>
+              <div class="input-suffix-wrap">
+                <input
+                  id="edit-teor"
+                  type="number"
+                  min="0.1"
+                  max="100"
+                  step="0.1"
+                  list="teor-sugestoes"
+                  placeholder="42"
+                />
+                <span class="input-suffix">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="edit-qtd">Qtd. *</label>
+              <input id="edit-qtd" type="number" min="0" step="1" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="edit-obs">Observação</label>
+            <input id="edit-obs" type="text" maxlength="250" />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="edit-cancel">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar alterações</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Pesquisar Preço -->
+  <div class="modal-backdrop" id="price-modal" role="dialog" aria-modal="true" aria-labelledby="price-modal-title">
+    <div class="modal price-modal">
+      <h2 id="price-modal-title">Pesquisar preço médio</h2>
+
+      <div class="price-item-summary">
+        <div class="price-item-title" id="price-item-title"></div>
+        <div class="price-item-tags" id="price-item-tags"></div>
+      </div>
+
+      <div class="field">
+        <label>Incluir na pesquisa:</label>
+        <div class="price-toggles" id="price-toggles">
+          <label class="price-toggle-chip" id="toggle-madeira-wrap">
+            <input type="checkbox" id="price-inc-madeira" checked />
+            <span>Madeira / Tipo</span>
+          </label>
+          <label class="price-toggle-chip" id="toggle-ml-wrap">
+            <input type="checkbox" id="price-inc-ml" checked />
+            <span>Volume (ml)</span>
+          </label>
+          <label class="price-toggle-chip" id="toggle-obs-wrap">
+            <input type="checkbox" id="price-inc-obs" checked />
+            <span>Observação</span>
+          </label>
+          <label class="price-toggle-chip" id="toggle-teor-wrap">
+            <input type="checkbox" id="price-inc-teor" />
+            <span>Teor alc.</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="price-query-input">Termo da pesquisa (você pode ajustar se quiser)</label>
+        <input id="price-query-input" type="text" autocomplete="off" />
+      </div>
+
+      <div class="price-links">
+        <a id="link-google-shopping" class="btn btn-primary btn-shop-main" href="#" target="_blank" rel="noopener noreferrer">
+          🛒 Pesquisar no Google Shopping
+        </a>
+        <a id="link-google-medio" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer">
+          🔍 Google (preço médio)
+        </a>
+        <a id="link-mercado-livre" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer">
+          🤝 Mercado Livre
+        </a>
+        <a id="link-cachacaria" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer">
+          🥃 Cachaçaria Nacional
+        </a>
+        <a id="link-amazon" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer">
+          📦 Amazon Brasil
+        </a>
+      </div>
+
+      <div class="price-calc">
+        <div class="field">
+          <label for="price-calc-input">Calculadora rápida de média (opcional — digite os preços encontrados)</label>
+          <input
+            id="price-calc-input"
+            type="text"
+            placeholder="Ex.: 89,90; 95,00; 110"
+            autocomplete="off"
+          />
+        </div>
+        <div id="price-calc-result" class="price-calc-result hidden"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="price-close">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Excluir -->
+  <div class="modal-backdrop" id="delete-modal" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="modal">
+      <h2 id="delete-modal-title">Excluir cachaça</h2>
+      <p id="delete-message" style="margin: 0 0 18px; color: var(--text-muted);"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="delete-cancel">Cancelar</button>
+        <button type="button" class="btn-danger" id="delete-confirm">Excluir</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script>
+    const MADEIRAS_PADRAO = [
+      "Umburana",
+      "Carvalho",
+      "Jequitibá",
+      "Bálsamo",
+      "Prata",
+      "Putumuju",
+      "Pau-Brasil",
+      "Ipê",
+      "Jatobá",
+      "Kit",
+      "Licor",
+    ];
+
+    const state = {
+      itens: [],
+      search: "",
+      madeiraFilter: "",
+      filter: "todas",
+      sort: "nome",
+      deletingId: null,
+    };
+
+    const el = {
+      addForm: document.getElementById("add-form"),
+      nomeInput: document.getElementById("nome-input"),
+      madeiraChecklist: document.getElementById("madeira-checklist"),
+      madeiraOutraWrap: document.getElementById("madeira-outra-wrap"),
+      madeiraOutraInput: document.getElementById("madeira-outra-input"),
+      mlInput: document.getElementById("ml-input"),
+      teorInput: document.getElementById("teor-input"),
+      qtdInput: document.getElementById("qtd-input"),
+      obsInput: document.getElementById("obs-input"),
+      submitBtn: document.getElementById("submit-btn"),
+      statRotulos: document.getElementById("stat-rotulos"),
+      statGarrafas: document.getElementById("stat-garrafas"),
+      statZeradas: document.getElementById("stat-zeradas"),
+      searchInput: document.getElementById("search-input"),
+      madeiraFilter: document.getElementById("madeira-filter"),
+      sortSelect: document.getElementById("sort-select"),
+      filterBtns: document.querySelectorAll(".filter-btn"),
+      itemList: document.getElementById("item-list"),
+      editModal: document.getElementById("edit-modal"),
+      editForm: document.getElementById("edit-form"),
+      editId: document.getElementById("edit-id"),
+      editNome: document.getElementById("edit-nome"),
+      editMadeiraChecklist: document.getElementById("edit-madeira-checklist"),
+      editMadeiraOutraWrap: document.getElementById("edit-madeira-outra-wrap"),
+      editMadeiraOutra: document.getElementById("edit-madeira-outra"),
+      editMl: document.getElementById("edit-ml"),
+      editTeor: document.getElementById("edit-teor"),
+      editQtd: document.getElementById("edit-qtd"),
+      editObs: document.getElementById("edit-obs"),
+      editCancel: document.getElementById("edit-cancel"),
+      deleteModal: document.getElementById("delete-modal"),
+      deleteMessage: document.getElementById("delete-message"),
+      deleteCancel: document.getElementById("delete-cancel"),
+      deleteConfirm: document.getElementById("delete-confirm"),
+      priceModal: document.getElementById("price-modal"),
+      priceItemTitle: document.getElementById("price-item-title"),
+      priceItemTags: document.getElementById("price-item-tags"),
+      toggleMadeiraWrap: document.getElementById("toggle-madeira-wrap"),
+      toggleMlWrap: document.getElementById("toggle-ml-wrap"),
+      toggleObsWrap: document.getElementById("toggle-obs-wrap"),
+      toggleTeorWrap: document.getElementById("toggle-teor-wrap"),
+      priceIncMadeira: document.getElementById("price-inc-madeira"),
+      priceIncMl: document.getElementById("price-inc-ml"),
+      priceIncObs: document.getElementById("price-inc-obs"),
+      priceIncTeor: document.getElementById("price-inc-teor"),
+      priceQueryInput: document.getElementById("price-query-input"),
+      linkGoogleShopping: document.getElementById("link-google-shopping"),
+      linkGoogleMedio: document.getElementById("link-google-medio"),
+      linkMercadoLivre: document.getElementById("link-mercado-livre"),
+      linkCachacaria: document.getElementById("link-cachacaria"),
+      linkAmazon: document.getElementById("link-amazon"),
+      priceCalcInput: document.getElementById("price-calc-input"),
+      priceCalcResult: document.getElementById("price-calc-result"),
+      priceClose: document.getElementById("price-close"),
+      toastContainer: document.getElementById("toast-container"),
+    };
+
+    function parseMadeiras(str) {
+      return String(str || "")
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+    }
+
+    function syncChecklistOutros(checklistEl, wrapEl, inputEl, autoFocus = false) {
+      const outrosCb = checklistEl.querySelector('input[type="checkbox"][value="Outros"]');
+      const isOutros = Boolean(outrosCb && outrosCb.checked);
+      wrapEl.classList.toggle("hidden", !isOutros);
+      inputEl.required = isOutros;
+      if (isOutros) {
+        if (autoFocus) inputEl.focus();
+      } else {
+        inputEl.value = "";
+      }
+    }
+
+    function setChecklistMadeiras(checklistEl, wrapEl, inputEl, madeiraStr) {
+      const parts = parseMadeiras(madeiraStr);
+      const padraoSet = new Set(MADEIRAS_PADRAO);
+      const selectedPadrao = new Set(parts.filter((m) => padraoSet.has(m)));
+      const customParts = parts.filter((m) => !padraoSet.has(m) && m !== "Outros");
+      const hasOutros = customParts.length > 0 || parts.includes("Outros");
+
+      checklistEl.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+        if (cb.value === "Outros") {
+          cb.checked = hasOutros;
+        } else {
+          cb.checked = selectedPadrao.has(cb.value);
+        }
+      });
+
+      syncChecklistOutros(checklistEl, wrapEl, inputEl, false);
+      if (hasOutros) {
+        inputEl.value = customParts.join(", ");
+      }
+    }
+
+    function readChecklistMadeiras(checklistEl, inputEl) {
+      const result = [];
+      const seen = new Set();
+      let outrosChecked = false;
+
+      checklistEl.querySelectorAll('input[type="checkbox"]:checked').forEach((cb) => {
+        if (cb.value === "Outros") {
+          outrosChecked = true;
+        } else {
+          const key = cb.value.toLowerCase();
+          if (!seen.has(key)) {
+            seen.add(key);
+            result.push(cb.value);
+          }
+        }
+      });
+
+      let missingOutros = false;
+      if (outrosChecked) {
+        const customItems = inputEl.value
+          .split(/[,;+]+/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        if (customItems.length === 0) {
+          missingOutros = true;
+        } else {
+          customItems.forEach((m) => {
+            const key = m.toLowerCase();
+            if (!seen.has(key)) {
+              seen.add(key);
+              result.push(m);
+            }
+          });
+        }
+      }
+
+      return { madeira: result.join(", "), missingOutros };
+    }
+
+    el.madeiraChecklist.addEventListener("change", (e) => {
+      if (e.target && e.target.value === "Outros") {
+        syncChecklistOutros(el.madeiraChecklist, el.madeiraOutraWrap, el.madeiraOutraInput, true);
+      }
+    });
+
+    el.editMadeiraChecklist.addEventListener("change", (e) => {
+      if (e.target && e.target.value === "Outros") {
+        syncChecklistOutros(el.editMadeiraChecklist, el.editMadeiraOutraWrap, el.editMadeiraOutra, true);
+      }
+    });
+
+    function showToast(message, type = "info") {
+      const toast = document.createElement("div");
+      toast.className = `toast ${type}`;
+      toast.textContent = message;
+      el.toastContainer.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transition = "opacity 0.2s ease";
+        setTimeout(() => toast.remove(), 220);
+      }, 2800);
+    }
+
+    async function api(url, options = {}) {
+      const res = await fetch(url, {
+        headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+        ...options,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.erro || "Erro ao comunicar com o servidor.");
+      }
+      return data;
+    }
+
+    function formatDate(isoStr) {
+      if (!isoStr) return "";
+      const [datePart, timePart] = isoStr.split(" ");
+      if (!datePart) return isoStr;
+      const [y, m, d] = datePart.split("-");
+      const hm = timePart ? timePart.slice(0, 5) : "";
+      return `${d}/${m}/${y}${hm ? " às " + hm : ""}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function madeiraBadgeClass(madeira) {
+      const key = (madeira || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/\s+/g, "-");
+      if (["umburana", "carvalho", "jequitiba", "balsamo", "prata", "putumuju", "pau-brasil", "ipe", "jatoba", "kit", "licor"].includes(key)) {
+        return `badge-${key}`;
+      }
+      return "badge-outros";
+    }
+
+    function syncMadeiraFilterOptions() {
+      const current = state.madeiraFilter;
+      const customWoods = [...new Set(
+        state.itens
+          .flatMap((i) => parseMadeiras(i.madeira))
+          .filter((m) => m && !MADEIRAS_PADRAO.includes(m) && m !== "Outros")
+      )].sort((a, b) => a.localeCompare(b, "pt-BR", { sensitivity: "base" }));
+
+      let html = `
+        <option value="">Todas as madeiras</option>
+        ${MADEIRAS_PADRAO.map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join("")}
+        <option value="__outros__">Outros (todas as outras)</option>
+      `;
+
+      if (customWoods.length > 0) {
+        html += `<optgroup label="Outras cadastradas">${customWoods
+          .map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`)
+          .join("")}</optgroup>`;
+      }
+
+      el.madeiraFilter.innerHTML = html;
+      const validValues = new Set(["", "__outros__", ...MADEIRAS_PADRAO, ...customWoods]);
+      if (validValues.has(current)) {
+        el.madeiraFilter.value = current;
+      } else {
+        state.madeiraFilter = "";
+        el.madeiraFilter.value = "";
+      }
+    }
+
+    function formatTeor(value) {
+      if (value === null || value === undefined || value === "") return "";
+      const num = Number(value);
+      if (Number.isNaN(num)) return "";
+      return Number.isInteger(num) ? `${num}%` : `${num.toFixed(1).replace(".", ",")}%`;
+    }
+
+    function getFilteredItems() {
+      const q = state.search.trim().toLowerCase();
+      let list = state.itens.filter((item) => {
+        if (state.filter === "estoque" && item.quantidade <= 0) return false;
+        if (state.filter === "zeradas" && item.quantidade > 0) return false;
+        const itemMadeiras = parseMadeiras(item.madeira);
+        if (state.madeiraFilter === "__outros__") {
+          if (!itemMadeiras.some((m) => !MADEIRAS_PADRAO.includes(m))) return false;
+        } else if (state.madeiraFilter && !itemMadeiras.includes(state.madeiraFilter)) {
+          return false;
+        }
+        if (!q) return true;
+        const mlText = item.ml ? `${item.ml}ml ${item.ml} ml` : "";
+        const teorText = item.teor_alcoolico
+          ? `${formatTeor(item.teor_alcoolico)} ${item.teor_alcoolico}%`
+          : "";
+        return (
+          item.nome.toLowerCase().includes(q) ||
+          (item.madeira || "").toLowerCase().includes(q) ||
+          mlText.includes(q) ||
+          teorText.toLowerCase().includes(q) ||
+          (item.observacao || "").toLowerCase().includes(q)
+        );
+      });
+
+      list = [...list];
+      if (state.sort === "nome") {
+        list.sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR", { sensitivity: "base" }));
+      } else if (state.sort === "qtd_desc") {
+        list.sort((a, b) => b.quantidade - a.quantidade || a.nome.localeCompare(b.nome, "pt-BR"));
+      } else if (state.sort === "qtd_asc") {
+        list.sort((a, b) => a.quantidade - b.quantidade || a.nome.localeCompare(b.nome, "pt-BR"));
+      } else if (state.sort === "recente") {
+        list.sort((a, b) => b.atualizado_em.localeCompare(a.atualizado_em));
+      }
+      return list;
+    }
+
+    function renderStats() {
+      const totalRotulos = state.itens.length;
+      const totalGarrafas = state.itens.reduce((acc, i) => acc + i.quantidade, 0);
+      const totalZeradas = state.itens.filter((i) => i.quantidade === 0).length;
+
+      el.statRotulos.textContent = totalRotulos;
+      el.statGarrafas.textContent = totalGarrafas;
+      el.statZeradas.textContent = totalZeradas;
+    }
+
+    function renderList() {
+      renderStats();
+      syncMadeiraFilterOptions();
+      const visible = getFilteredItems();
+
+      if (visible.length === 0) {
+        const hasAny = state.itens.length > 0;
+        el.itemList.innerHTML = `
+          <li class="empty-state">
+            <div class="empty-state-icon">${hasAny ? "🔎" : "🥃"}</div>
+            <p><strong>${hasAny ? "Nenhuma cachaça encontrada" : "Nenhuma cachaça cadastrada ainda"}</strong></p>
+            <p>${hasAny ? "Tente ajustar a busca ou os filtros acima." : "Preencha o nome, a madeira/tipo e o volume em ml lá em cima para cadastrar."}</p>
+          </li>
+        `;
+        return;
+      }
+
+      el.itemList.innerHTML = visible
+        .map((item) => {
+          const isZero = item.quantidade === 0;
+          const madeiraTag = parseMadeiras(item.madeira)
+            .map((m) => `<span class="badge ${madeiraBadgeClass(m)}">${escapeHtml(m)}</span>`)
+            .join("");
+          const mlTag = item.ml
+            ? `<span class="badge badge-ml">${item.ml} ml</span>`
+            : "";
+          const teorTag = item.teor_alcoolico
+            ? `<span class="badge badge-ml">${formatTeor(item.teor_alcoolico)} vol.</span>`
+            : "";
+
+          return `
+            <li class="item-row" data-id="${item.id}">
+              <div class="item-info">
+                <div class="item-name-line">
+                  <span class="item-name">${escapeHtml(item.nome)}</span>
+                  ${madeiraTag}
+                  ${mlTag}
+                  ${teorTag}
+                  ${isZero ? '<span class="badge badge-zero">Sem estoque</span>' : ""}
+                </div>
+                ${item.observacao ? `<p class="item-note">${escapeHtml(item.observacao)}</p>` : ""}
+                <div class="item-meta">Atualizado em ${formatDate(item.atualizado_em)}</div>
+              </div>
+
+              <div class="item-controls">
+                <div class="stepper" aria-label="Ajustar quantidade de ${escapeHtml(item.nome)}">
+                  <button
+                    type="button"
+                    class="step-btn"
+                    data-action="dec"
+                    title="Diminuir 1"
+                    aria-label="Diminuir quantidade"
+                    ${isZero ? "disabled" : ""}
+                  >−</button>
+                  <input
+                    type="number"
+                    class="qty-input"
+                    min="0"
+                    step="1"
+                    value="${item.quantidade}"
+                    aria-label="Quantidade de ${escapeHtml(item.nome)}"
+                  />
+                  <button
+                    type="button"
+                    class="step-btn"
+                    data-action="inc"
+                    title="Aumentar 1"
+                    aria-label="Aumentar quantidade"
+                  >+</button>
+                </div>
+
+                <div class="row-actions">
+                  <button
+                    type="button"
+                    class="btn-ghost"
+                    data-action="price"
+                    title="Pesquisar preço médio"
+                    aria-label="Pesquisar preço médio de ${escapeHtml(item.nome)}"
+                  >💰</button>
+                  <button
+                    type="button"
+                    class="btn-ghost"
+                    data-action="edit"
+                    title="Editar cachaça"
+                    aria-label="Editar ${escapeHtml(item.nome)}"
+                  >✏️</button>
+                  <button
+                    type="button"
+                    class="btn-ghost btn-icon-danger"
+                    data-action="delete"
+                    title="Excluir cachaça"
+                    aria-label="Excluir ${escapeHtml(item.nome)}"
+                  >🗑️</button>
+                </div>
+              </div>
+            </li>
+          `;
+        })
+        .join("");
+    }
+
+    function upsertItem(updated) {
+      const idx = state.itens.findIndex((i) => i.id === updated.id);
+      if (idx >= 0) {
+        state.itens[idx] = updated;
+      } else {
+        state.itens.push(updated);
+      }
+      renderList();
+    }
+
+    async function loadItems() {
+      try {
+        const data = await api("/api/cachacas");
+        state.itens = data.itens || [];
+        renderList();
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    }
+
+    async function updateQuantity(id, payload) {
+      try {
+        const data = await api(`/api/cachacas/${id}`, {
+          method: "PATCH",
+          body: JSON.stringify(payload),
+        });
+        upsertItem(data.item);
+      } catch (err) {
+        showToast(err.message, "error");
+        renderList();
+      }
+    }
+
+    // Cadastro
+    el.addForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nome = el.nomeInput.value.trim();
+      const { madeira, missingOutros } = readChecklistMadeiras(el.madeiraChecklist, el.madeiraOutraInput);
+      const mlRaw = el.mlInput.value.trim();
+      const ml = mlRaw === "" ? null : parseInt(mlRaw, 10);
+      const teorRaw = el.teorInput.value.trim().replace(",", ".");
+      const teor_alcoolico = teorRaw === "" ? null : parseFloat(teorRaw);
+      const quantidade = parseInt(el.qtdInput.value, 10);
+      const observacao = el.obsInput.value.trim();
+
+      if (!nome) {
+        el.nomeInput.focus();
+        return;
+      }
+      if (missingOutros) {
+        showToast("Digite qual é a outra madeira/tipo.", "error");
+        el.madeiraOutraInput.focus();
+        return;
+      }
+      if (!madeira) {
+        showToast("Marque pelo menos uma madeira/tipo da cachaça.", "error");
+        return;
+      }
+      if (ml !== null && (Number.isNaN(ml) || ml <= 0)) {
+        showToast("Informe um volume em ml válido.", "error");
+        el.mlInput.focus();
+        return;
+      }
+      if (teor_alcoolico !== null && (Number.isNaN(teor_alcoolico) || teor_alcoolico <= 0 || teor_alcoolico > 100)) {
+        showToast("Informe um teor alcoólico válido (entre 0,1% e 100%).", "error");
+        el.teorInput.focus();
+        return;
+      }
+      if (Number.isNaN(quantidade) || quantidade < 0) {
+        showToast("Informe uma quantidade válida (0 ou maior).", "error");
+        return;
+      }
+
+      el.submitBtn.disabled = true;
+      try {
+        const data = await api("/api/cachacas", {
+          method: "POST",
+          body: JSON.stringify({ nome, madeira, ml, teor_alcoolico, quantidade, observacao }),
+        });
+        upsertItem(data.item);
+        el.nomeInput.value = "";
+        setChecklistMadeiras(el.madeiraChecklist, el.madeiraOutraWrap, el.madeiraOutraInput, "");
+        el.mlInput.value = "";
+        el.teorInput.value = "";
+        el.qtdInput.value = "1";
+        el.obsInput.value = "";
+        el.nomeInput.focus();
+        showToast(`"${data.item.nome}" cadastrada!`, "success");
+      } catch (err) {
+        showToast(err.message, "error");
+      } finally {
+        el.submitBtn.disabled = false;
+      }
+    });
+
+    // Busca, filtros e ordenação
+    el.searchInput.addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderList();
+    });
+
+    el.madeiraFilter.addEventListener("change", (e) => {
+      state.madeiraFilter = e.target.value;
+      renderList();
+    });
+
+    el.sortSelect.addEventListener("change", (e) => {
+      state.sort = e.target.value;
+      renderList();
+    });
+
+    el.filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        el.filterBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.filter = btn.dataset.filter;
+        renderList();
+      });
+    });
+
+    // Ações na lista
+    el.itemList.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const row = btn.closest(".item-row");
+      if (!row) return;
+      const id = Number(row.dataset.id);
+      const item = state.itens.find((i) => i.id === id);
+      if (!item) return;
+
+      const action = btn.dataset.action;
+      if (action === "inc") {
+        updateQuantity(id, { delta: 1 });
+      } else if (action === "dec") {
+        updateQuantity(id, { delta: -1 });
+      } else if (action === "price") {
+        openPriceModal(item);
+      } else if (action === "edit") {
+        openEditModal(item);
+      } else if (action === "delete") {
+        openDeleteModal(item);
+      }
+    });
+
+    // Edição direta da quantidade no campo numérico
+    el.itemList.addEventListener("change", (e) => {
+      if (!e.target.classList.contains("qty-input")) return;
+      const row = e.target.closest(".item-row");
+      if (!row) return;
+      const id = Number(row.dataset.id);
+      const val = parseInt(e.target.value, 10);
+      if (Number.isNaN(val) || val < 0) {
+        showToast("Quantidade inválida.", "error");
+        renderList();
+        return;
+      }
+      updateQuantity(id, { quantidade: val });
+    });
+
+    el.itemList.addEventListener("keydown", (e) => {
+      if (e.target.classList.contains("qty-input") && e.key === "Enter") {
+        e.target.blur();
+      }
+    });
+
+    // Modal Editar
+    function openEditModal(item) {
+      el.editId.value = item.id;
+      el.editNome.value = item.nome;
+      setChecklistMadeiras(el.editMadeiraChecklist, el.editMadeiraOutraWrap, el.editMadeiraOutra, item.madeira || "");
+      el.editMl.value = item.ml !== null && item.ml !== undefined ? item.ml : "";
+      el.editTeor.value = item.teor_alcoolico !== null && item.teor_alcoolico !== undefined ? item.teor_alcoolico : "";
+      el.editQtd.value = item.quantidade;
+      el.editObs.value = item.observacao || "";
+      el.editModal.classList.add("open");
+      el.editNome.focus();
+      el.editNome.select();
+    }
+
+    function closeEditModal() {
+      el.editModal.classList.remove("open");
+    }
+
+    el.editCancel.addEventListener("click", closeEditModal);
+    el.editModal.addEventListener("click", (e) => {
+      if (e.target === el.editModal) closeEditModal();
+    });
+
+    el.editForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = Number(el.editId.value);
+      const nome = el.editNome.value.trim();
+      const { madeira, missingOutros } = readChecklistMadeiras(el.editMadeiraChecklist, el.editMadeiraOutra);
+      const mlRaw = el.editMl.value.trim();
+      const ml = mlRaw === "" ? null : parseInt(mlRaw, 10);
+      const teorRaw = el.editTeor.value.trim().replace(",", ".");
+      const teor_alcoolico = teorRaw === "" ? null : parseFloat(teorRaw);
+      const quantidade = parseInt(el.editQtd.value, 10);
+      const observacao = el.editObs.value.trim();
+
+      if (!nome) return;
+      if (missingOutros) {
+        showToast("Digite qual é a outra madeira/tipo.", "error");
+        el.editMadeiraOutra.focus();
+        return;
+      }
+      if (ml !== null && (Number.isNaN(ml) || ml <= 0)) {
+        showToast("Informe um volume em ml válido.", "error");
+        return;
+      }
+      if (teor_alcoolico !== null && (Number.isNaN(teor_alcoolico) || teor_alcoolico <= 0 || teor_alcoolico > 100)) {
+        showToast("Informe um teor alcoólico válido (entre 0,1% e 100%).", "error");
+        return;
+      }
+      if (Number.isNaN(quantidade) || quantidade < 0) {
+        showToast("Quantidade inválida.", "error");
+        return;
+      }
+
+      try {
+        const data = await api(`/api/cachacas/${id}`, {
+          method: "PATCH",
+          body: JSON.stringify({ nome, madeira, ml, teor_alcoolico, quantidade, observacao }),
+        });
+        upsertItem(data.item);
+        closeEditModal();
+        showToast("Alterações salvas!", "success");
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    });
+
+    // Modal Excluir
+    function openDeleteModal(item) {
+      state.deletingId = item.id;
+      const extras = [item.madeira, item.ml ? `${item.ml} ml` : ""].filter(Boolean).join(" • ");
+      const rotulo = extras ? `${item.nome} (${extras})` : item.nome;
+      el.deleteMessage.textContent = `Tem certeza que deseja excluir "${rotulo}" da lista? Esta ação não pode ser desfeita.`;
+      el.deleteModal.classList.add("open");
+      el.deleteConfirm.focus();
+    }
+
+    function closeDeleteModal() {
+      state.deletingId = null;
+      el.deleteModal.classList.remove("open");
+    }
+
+    el.deleteCancel.addEventListener("click", closeDeleteModal);
+    el.deleteModal.addEventListener("click", (e) => {
+      if (e.target === el.deleteModal) closeDeleteModal();
+    });
+
+    el.deleteConfirm.addEventListener("click", async () => {
+      if (state.deletingId === null) return;
+      const id = state.deletingId;
+      try {
+        await api(`/api/cachacas/${id}`, { method: "DELETE" });
+        state.itens = state.itens.filter((i) => i.id !== id);
+        renderList();
+        closeDeleteModal();
+        showToast("Cachaça excluída.", "success");
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    });
+
+    // Modal Pesquisar Preço
+    let currentPriceItem = null;
+
+    function formatBRL(val) {
+      return val.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function normalizeToken(str) {
+      return String(str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+    }
+
+    function buildPriceQuery(item) {
+      if (!item) return "";
+      const madeiras = parseMadeiras(item.madeira).filter((m) => m !== "Outros");
+      const nomeLower = normalizeToken(item.nome);
+
+      const parts = [];
+      const hasLicor = madeiras.includes("Licor");
+      const hasKit = madeiras.includes("Kit");
+
+      if (hasLicor) {
+        if (!nomeLower.includes("licor")) parts.push("Licor");
+      } else if (hasKit) {
+        if (!nomeLower.includes("kit")) parts.push("Kit");
+        if (!nomeLower.includes("cachaca")) parts.push("Cachaça");
+      } else {
+        if (!nomeLower.includes("cachaca")) parts.push("Cachaça");
+      }
+
+      parts.push(item.nome);
+
+      if (el.priceIncMadeira.checked && madeiras.length > 0) {
+        const filteredMadeiras = madeiras.filter((m) => {
+          const low = normalizeToken(m);
+          if (low === "licor" && parts.some((p) => normalizeToken(p).includes("licor"))) return false;
+          if (low === "kit" && parts.some((p) => normalizeToken(p).includes("kit"))) return false;
+          return !nomeLower.includes(low);
+        });
+        if (filteredMadeiras.length > 0) {
+          parts.push(filteredMadeiras.join(" "));
+        }
+      }
+
+      if (el.priceIncMl.checked && item.ml) {
+        parts.push(`${item.ml}ml`);
+      }
+
+      if (el.priceIncTeor.checked && item.teor_alcoolico) {
+        parts.push(formatTeor(item.teor_alcoolico));
+      }
+
+      if (el.priceIncObs.checked && item.observacao) {
+        const currentNorm = normalizeToken(parts.join(" "));
+        const obsTokens = item.observacao
+          .replace(/[/|•–—-]+/g, " ")
+          .split(/\s+/)
+          .filter(Boolean)
+          .filter((tok) => {
+            const norm = normalizeToken(tok);
+            return norm.length > 1 && !currentNorm.includes(norm);
+          });
+        if (obsTokens.length > 0) {
+          parts.push(obsTokens.join(" "));
+        }
+      }
+
+      return parts.join(" ").replace(/\s+/g, " ").trim();
+    }
+
+    function updatePriceLinks() {
+      const q = el.priceQueryInput.value.trim();
+      const mlSlug = q
+        .replace(/[/\\|•–—]+/g, " ")
+        .trim()
+        .replace(/\s+/g, "-");
+
+      el.linkGoogleShopping.href = `https://www.google.com/search?tbm=shop&hl=pt-BR&gl=br&q=${encodeURIComponent(q)}`;
+      el.linkGoogleMedio.href = `https://www.google.com/search?hl=pt-BR&gl=br&q=${encodeURIComponent("preço médio " + q)}`;
+      el.linkMercadoLivre.href = `https://lista.mercadolivre.com.br/${encodeURIComponent(mlSlug)}`;
+      el.linkCachacaria.href = `https://www.google.com/search?hl=pt-BR&gl=br&q=${encodeURIComponent("site:cachacarianacional.com.br " + q)}`;
+      el.linkAmazon.href = `https://www.amazon.com.br/s?k=${encodeURIComponent(q)}`;
+    }
+
+    function updatePriceCalc() {
+      const raw = el.priceCalcInput.value;
+      const matches = raw.match(/\d+(?:[.,]\d{1,2})?/g) || [];
+      const nums = matches
+        .map((s) => parseFloat(s.replace(",", ".")))
+        .filter((n) => !Number.isNaN(n) && n > 0);
+
+      if (nums.length === 0) {
+        el.priceCalcResult.classList.add("hidden");
+        el.priceCalcResult.innerHTML = "";
+        return;
+      }
+
+      const soma = nums.reduce((a, b) => a + b, 0);
+      const media = soma / nums.length;
+      const min = Math.min(...nums);
+      const max = Math.max(...nums);
+      const qtd = currentPriceItem ? currentPriceItem.quantidade : 0;
+
+      const faixa =
+        nums.length > 1
+          ? `<span>Faixa (${nums.length} preços): ${formatBRL(min)} a ${formatBRL(max)}</span>`
+          : `<span>Baseado em 1 preço informado</span>`;
+      const estoqueLinha =
+        qtd > 0
+          ? `<span>Estimativa do seu estoque (${qtd} ${qtd === 1 ? "garrafa" : "garrafas"}): <strong>${formatBRL(media * qtd)}</strong></span>`
+          : "";
+
+      el.priceCalcResult.innerHTML = `
+        <span>Preço médio: <strong>${formatBRL(media)}</strong></span>
+        ${faixa}
+        ${estoqueLinha}
+      `;
+      el.priceCalcResult.classList.remove("hidden");
+    }
+
+    function openPriceModal(item) {
+      currentPriceItem = item;
+      el.priceItemTitle.textContent = item.nome;
+
+      const tags = [
+        ...parseMadeiras(item.madeira).map((m) => `<span class="badge ${madeiraBadgeClass(m)}">${escapeHtml(m)}</span>`),
+        item.ml ? `<span class="badge badge-ml">${item.ml} ml</span>` : "",
+        item.teor_alcoolico ? `<span class="badge badge-ml">${formatTeor(item.teor_alcoolico)} vol.</span>` : "",
+      ].filter(Boolean);
+      el.priceItemTags.innerHTML = tags.join("");
+
+      const hasMadeira = parseMadeiras(item.madeira).filter((m) => m !== "Outros").length > 0;
+      const hasMl = Boolean(item.ml);
+      const hasObs = Boolean(item.observacao && item.observacao.trim());
+      const hasTeor = Boolean(item.teor_alcoolico);
+
+      el.toggleMadeiraWrap.classList.toggle("hidden", !hasMadeira);
+      el.toggleMlWrap.classList.toggle("hidden", !hasMl);
+      el.toggleObsWrap.classList.toggle("hidden", !hasObs);
+      el.toggleTeorWrap.classList.toggle("hidden", !hasTeor);
+
+      el.priceIncMadeira.checked = hasMadeira;
+      el.priceIncMl.checked = hasMl;
+      el.priceIncObs.checked = hasObs;
+      el.priceIncTeor.checked = false;
+
+      el.priceQueryInput.value = buildPriceQuery(item);
+      updatePriceLinks();
+
+      el.priceCalcInput.value = "";
+      updatePriceCalc();
+
+      el.priceModal.classList.add("open");
+    }
+
+    function closePriceModal() {
+      currentPriceItem = null;
+      el.priceModal.classList.remove("open");
+    }
+
+    [el.priceIncMadeira, el.priceIncMl, el.priceIncObs, el.priceIncTeor].forEach((cb) => {
+      cb.addEventListener("change", () => {
+        if (!currentPriceItem) return;
+        el.priceQueryInput.value = buildPriceQuery(currentPriceItem);
+        updatePriceLinks();
+      });
+    });
+
+    el.priceQueryInput.addEventListener("input", updatePriceLinks);
+    el.priceCalcInput.addEventListener("input", updatePriceCalc);
+    el.priceClose.addEventListener("click", closePriceModal);
+    el.priceModal.addEventListener("click", (e) => {
+      if (e.target === el.priceModal) closePriceModal();
+    });
+
+    // Fechar modais com Escape
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeEditModal();
+        closeDeleteModal();
+        closePriceModal();
+      }
+    });
+
+    // Inicialização
+    loadItems();
+  </script>
+</body>
+</html>
